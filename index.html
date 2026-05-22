@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Iris｜Birthday Letter</title>
+  <meta name="description" content="A birthday letter made with love for Iris." />
+  <style>
+    :root{
+      --cream:#f8f4ec;
+      --paper:#fffaf1;
+      --champagne:#d9c7a3;
+      --gold:#b99b62;
+      --coffee:#66594e;
+      --soft:#8b8176;
+      --mist:#eee7dc;
+      --ink:#4b423b;
+      --shadow: 0 28px 90px rgba(71,58,39,.16);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      background:
+        radial-gradient(circle at 25% 12%, rgba(255,255,255,.95), transparent 28%),
+        radial-gradient(circle at 80% 8%, rgba(217,199,163,.32), transparent 28%),
+        linear-gradient(135deg, #fdf8ef 0%, var(--cream) 48%, #efe6d8 100%);
+      overflow:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:-20%;
+      pointer-events:none;
+      opacity:.55;
+      background-image:
+        radial-gradient(circle, rgba(185,155,98,.28) 0 1px, transparent 1.6px),
+        radial-gradient(circle, rgba(255,255,255,.8) 0 1px, transparent 1.4px);
+      background-size: 92px 92px, 138px 138px;
+      animation: drift 18s linear infinite;
+    }
+    @keyframes drift{to{transform:translate3d(-42px,38px,0)}}
+
+    .screen{position:fixed; inset:0; display:grid; place-items:center; padding:24px; transition:.9s ease;}
+    .intro{z-index:10; background:linear-gradient(140deg,#191715,#2b261f 55%,#efe3cf 160%); color:#f8f0df;}
+    .intro.hide{opacity:0; transform:scale(1.03); pointer-events:none;}
+    .intro-card{text-align:center; width:min(560px,100%); padding:48px 28px; border:1px solid rgba(217,199,163,.32); border-radius:34px; background:rgba(255,255,255,.045); box-shadow:0 32px 100px rgba(0,0,0,.24); backdrop-filter:blur(18px);}
+    .eyebrow{font-size:12px; letter-spacing:.34em; text-transform:uppercase; color:rgba(248,240,223,.72); margin-bottom:18px; font-family:Georgia,serif;}
+    h1{font-family:Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:.06em; font-size:clamp(42px,9vw,76px); margin:0 0 14px;}
+    .subtitle{font-family:Georgia,"Times New Roman",serif; font-style:italic; color:rgba(248,240,223,.82); font-size:clamp(16px,4vw,20px); line-height:1.7; margin:0 auto 34px; max-width:420px;}
+    button{font:inherit; cursor:pointer; border:0;}
+    .open-btn{padding:15px 26px; border-radius:999px; color:#322b24; background:linear-gradient(135deg,#fff9ec,#d9c7a3); box-shadow:0 16px 42px rgba(185,155,98,.28); transition:.25s ease;}
+    .open-btn:hover{transform:translateY(-2px); box-shadow:0 18px 50px rgba(185,155,98,.36)}
+    .hint{margin-top:18px; color:rgba(248,240,223,.56); font-size:13px; letter-spacing:.06em;}
+
+    .app{z-index:2; display:grid; place-items:center; padding:22px;}
+    .card-wrap{width:min(760px,100%); position:relative;}
+    .music{position:fixed; top:18px; right:18px; z-index:6; display:flex; gap:8px; align-items:center; padding:9px 13px; border:1px solid rgba(185,155,98,.25); border-radius:999px; background:rgba(255,250,241,.76); backdrop-filter:blur(16px); box-shadow:0 14px 36px rgba(80,62,35,.11); font-size:13px; color:var(--soft); opacity:0; transform:translateY(-8px); pointer-events:none; transition:.6s ease;}
+    .music.show{opacity:1; transform:translateY(0); pointer-events:auto;}
+    .music button{width:28px;height:28px;border-radius:50%; background:#f1e7d3; color:#6c5b42; display:grid; place-items:center;}
+
+    .letter{position:relative; min-height:620px; border-radius:38px; padding:clamp(30px,6vw,58px); background:linear-gradient(145deg,rgba(255,250,241,.94),rgba(250,244,234,.84)); border:1px solid rgba(185,155,98,.22); box-shadow:var(--shadow); overflow:hidden;}
+    .letter::before{content:""; position:absolute; inset:18px; border:1px solid rgba(185,155,98,.16); border-radius:28px; pointer-events:none;}
+    .letter::after{content:"Sweet pea"; position:absolute; right:-24px; bottom:44px; transform:rotate(-90deg); font-family:Georgia,serif; font-style:italic; letter-spacing:.24em; font-size:12px; color:rgba(185,155,98,.32); text-transform:uppercase;}
+    .flower{position:absolute; right:-20px; top:40px; width:260px; height:420px; opacity:.17; pointer-events:none;}
+    .flower path,.flower ellipse{fill:none; stroke:var(--gold); stroke-width:1.25; stroke-linecap:round; stroke-linejoin:round;}
+    .content{position:relative; z-index:2; min-height:488px; display:flex; flex-direction:column; justify-content:center;}
+    .slide{display:none; animation:fadeUp .78s ease both;}
+    .slide.active{display:block;}
+    @keyframes fadeUp{from{opacity:0; transform:translateY(18px)}to{opacity:1; transform:translateY(0)}}
+    .small-title{font-family:Georgia,serif; letter-spacing:.22em; text-transform:uppercase; font-size:12px; color:var(--gold); margin-bottom:16px;}
+    .main-title{font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:clamp(34px,8vw,58px); letter-spacing:.04em; margin:0 0 16px; color:#56483d;}
+    .en{font-family:Georgia,"Times New Roman",serif; font-style:italic; color:#837365; font-size:clamp(17px,4.5vw,22px); line-height:1.75;}
+    .zh{font-size:clamp(17px,4.2vw,21px); line-height:2.12; letter-spacing:.04em; color:#544a42; margin:0;}
+    .zh strong{font-weight:600; color:#4d4037; background:linear-gradient(transparent 62%, rgba(217,199,163,.28) 0)}
+    .quote{font-size:clamp(23px,6vw,36px); line-height:1.75; letter-spacing:.06em; color:#4e433b;}
+    .ps{margin-top:22px; font-size:15px; color:#8b8176; line-height:1.8;}
+    .nav{position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:20px;}
+    .nav-btn{padding:12px 18px; border-radius:999px; color:#685b4d; background:rgba(255,250,241,.78); border:1px solid rgba(185,155,98,.24); box-shadow:0 10px 30px rgba(80,62,35,.08); transition:.2s ease;}
+    .nav-btn:hover{transform:translateY(-1px)}
+    .nav-btn:disabled{opacity:.38; cursor:not-allowed; transform:none;}
+    .dots{display:flex; gap:7px; justify-content:center; flex-wrap:wrap;}
+    .dot{width:7px;height:7px;border-radius:99px; background:#d7cab6; transition:.25s ease;}
+    .dot.active{width:24px; background:#b99b62;}
+    .signature{font-family:Georgia,serif; font-style:italic; color:#7b6f64; margin-top:30px; font-size:18px;}
+
+    @media (max-width:560px){
+      .letter{min-height:640px; padding:34px 24px; border-radius:30px;}
+      .content{min-height:510px;}
+      .flower{width:210px; height:360px; right:-50px; opacity:.14;}
+      .music{top:12px; right:12px; font-size:12px;}
+      .nav-btn{padding:11px 14px; font-size:14px;}
+      .letter::after{display:none;}
+    }
+  </style>
+</head>
+<body>
+  <audio id="song" src="forever-song-iris.mp3" preload="auto" loop></audio>
+
+  <section class="screen intro" id="intro" aria-label="Opening screen">
+    <div class="intro-card">
+      <div class="eyebrow">A birthday letter</div>
+      <h1>For Iris</h1>
+      <p class="subtitle">Some feelings are better sung than spoken.</p>
+      <button class="open-btn" id="openBtn">Open Your Birthday Letter ✨</button>
+      <div class="hint">Tap to begin the song</div>
+    </div>
+  </section>
+
+  <div class="music" id="musicBar" aria-live="polite">
+    <span id="musicText">♫ Playing your song</span>
+    <button id="musicToggle" aria-label="Toggle music">Ⅱ</button>
+  </div>
+
+  <main class="screen app" aria-label="Birthday card">
+    <div class="card-wrap">
+      <section class="letter">
+        <svg class="flower" viewBox="0 0 240 420" aria-hidden="true">
+          <path d="M115 390 C108 300, 126 220, 104 138 C96 108, 83 82, 70 48" />
+          <path d="M108 220 C76 194, 52 168, 38 132" />
+          <path d="M118 258 C154 236, 176 214, 194 178" />
+          <ellipse cx="62" cy="58" rx="28" ry="18" transform="rotate(-34 62 58)" />
+          <ellipse cx="41" cy="126" rx="26" ry="17" transform="rotate(-18 41 126)" />
+          <ellipse cx="196" cy="178" rx="30" ry="18" transform="rotate(-28 196 178)" />
+          <ellipse cx="154" cy="234" rx="24" ry="15" transform="rotate(-24 154 234)" />
+          <path d="M70 48 C88 70, 92 88, 78 106" />
+          <path d="M38 132 C58 150, 68 168, 64 188" />
+          <path d="M194 178 C178 198, 168 214, 170 236" />
+        </svg>
+
+        <div class="content">
+          <article class="slide active">
+            <div class="small-title">Dear Iris</div>
+            <h2 class="main-title">Happy Birthday</h2>
+            <p class="en">May this little song and letter find you gently, like light coming through the window.</p>
+          </article>
+
+          <article class="slide">
+            <p class="zh">親愛的 Iris，<br><br>先祝妳生日快樂 🤍</p>
+          </article>
+
+          <article class="slide">
+            <p class="zh">前陣子妳經歷了好多事情，<br>那些事情……光是想像，都覺得一定很辛苦、很難受。</p>
+          </article>
+
+          <article class="slide">
+            <p class="zh">我真心很抱歉，<br>那時沒有即時回妳訊息，後來才知道妳經歷了這麼多。😭</p>
+          </article>
+
+          <article class="slide">
+            <p class="quote">對不起，<br>在妳辛苦的時候，<br>我沒有第一時間接住妳。</p>
+          </article>
+
+          <article class="slide">
+            <p class="zh">但妳一定要知道——<br><br><strong>妳真的是一位很棒的女性。</strong></p>
+          </article>
+
+          <article class="slide">
+            <p class="zh">善良、認真、溫柔、體貼，<br>又總是默默努力。<br><br>這些美好的特質，不會因為別人的誤解而消失，<br>也不會因為一段關係的結束而減少半分。</p>
+          </article>
+
+          <article class="slide">
+            <p class="zh">很開心，妳慢慢走過了那段低潮，<br>也開始新的工作、新的一切。</p>
+          </article>
+
+          <article class="slide">
+            <p class="zh">祝福妳未來遇見的人事物，<br>都能對得起妳的真心與溫柔。</p>
+          </article>
+
+          <article class="slide">
+            <p class="quote">生日快樂 🎉<br><br>願妳接下來的人生，<br>慢慢回到屬於自己的春天。 🌿</p>
+          </article>
+
+          <article class="slide">
+            <div class="small-title">P.S.</div>
+            <p class="zh">原本想準備香豌豆花給妳，<br>但現在不是花季。😭</p>
+            <p class="ps">所以把想說的話，放進這張卡片和這首歌裡。</p>
+          </article>
+
+          <article class="slide">
+            <h2 class="main-title">Happy Birthday, Iris 🤍</h2>
+            <p class="en">May life gently lead you back to your own spring.</p>
+            <div class="signature">your friend, Linda</div>
+          </article>
+        </div>
+      </section>
+      <nav class="nav" aria-label="Card navigation">
+        <button class="nav-btn" id="prevBtn">← Previous</button>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <button class="nav-btn" id="nextBtn">Next →</button>
+      </nav>
+    </div>
+  </main>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const openBtn = document.getElementById('openBtn');
+    const song = document.getElementById('song');
+    const musicBar = document.getElementById('musicBar');
+    const musicToggle = document.getElementById('musicToggle');
+    const musicText = document.getElementById('musicText');
+    const slides = [...document.querySelectorAll('.slide')];
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsBox = document.getElementById('dots');
+    let current = 0;
+    let isPlaying = false;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dotsBox.appendChild(dot);
+    });
+    const dots = [...document.querySelectorAll('.dot')];
+
+    function showSlide(index){
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      prevBtn.disabled = current === 0;
+      nextBtn.textContent = current === slides.length - 1 ? 'Replay ↺' : 'Next →';
+    }
+
+    async function playSong(){
+      try{
+        await song.play();
+        isPlaying = true;
+        musicToggle.textContent = 'Ⅱ';
+        musicText.textContent = '♫ Playing your song';
+      }catch(e){
+        isPlaying = false;
+        musicToggle.textContent = '▶';
+        musicText.textContent = 'Tap to play your song';
+      }
+    }
+
+    openBtn.addEventListener('click', async () => {
+      intro.classList.add('hide');
+      musicBar.classList.add('show');
+      await playSong();
+    });
+
+    musicToggle.addEventListener('click', async () => {
+      if(isPlaying){
+        song.pause();
+        isPlaying = false;
+        musicToggle.textContent = '▶';
+        musicText.textContent = 'Music paused';
+      }else{
+        await playSong();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => showSlide(current - 1));
+    nextBtn.addEventListener('click', () => {
+      if(current === slides.length - 1){ showSlide(0); }
+      else{ showSlide(current + 1); }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'ArrowRight') showSlide(current + 1);
+      if(e.key === 'ArrowLeft') showSlide(current - 1);
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>
